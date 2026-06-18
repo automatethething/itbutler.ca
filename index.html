@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Butler — AI systems for independent founders</title>
+  <meta name="description" content="Practical AI systems, workflows, and tools for independent founders who want leverage without losing control.">
+  <meta property="og:title" content="IT Butler — AI systems for independent founders">
+  <meta property="og:description" content="A serious AI operations partner for solo founders. Build with me or have me build for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itbutler.ca/">
+  <meta property="og:image" content="https://itbutler.ca/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://itbutler.ca/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17201b;
+      --muted: #526056;
+      --paper: #f7f3ea;
+      --paper-2: #eee6d7;
+      --line: #d5c9b4;
+      --green: #234f3d;
+      --green-2: #163629;
+      --gold: #b67a24;
+      --white: #fffdf8;
+      --shadow: 0 24px 70px rgba(35, 79, 61, .14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(182, 122, 36, .16), transparent 32rem),
+        linear-gradient(180deg, var(--paper) 0%, #fbf8f1 58%, var(--paper-2) 100%);
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 22px 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .94rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-weight: 760;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--green);
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--paper);
+      font-family: ui-serif, Georgia, serif;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .78rem 1.05rem;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 720;
+      text-decoration: none;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); background: var(--green-2); border-color: var(--green-2); }
+    .btn.secondary { background: transparent; color: var(--green); }
+    .btn.secondary:hover { background: rgba(35, 79, 61, .08); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .78fr);
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: center;
+      padding: clamp(44px, 8vw, 100px) 0 clamp(42px, 7vw, 88px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin: 0 0 1.1rem;
+      padding: .28rem .68rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(255, 253, 248, .64);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .82rem;
+      font-weight: 760;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { line-height: .98; letter-spacing: -.055em; }
+
+    h1 {
+      max-width: 13ch;
+      margin: 0;
+      font-size: clamp(3.7rem, 11vw, 8.7rem);
+      font-weight: 780;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 1.35rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.16rem, 2vw, 1.48rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    .note {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .93rem;
+    }
+
+    .panel {
+      position: relative;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255, 253, 248, .82);
+      box-shadow: var(--shadow);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 18px -12px -12px 22px;
+      z-index: -1;
+      border: 1px solid rgba(182, 122, 36, .45);
+      border-radius: 30px;
+    }
+
+    .price {
+      margin: .3rem 0 1rem;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-weight: 780;
+    }
+
+    .price small { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+
+    .panel ul, .plain-list {
+      padding-left: 1.1rem;
+      margin: 1rem 0 0;
+    }
+
+    .panel li, .plain-list li { margin: .55rem 0; }
+
+    section { padding: clamp(44px, 7vw, 86px) 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2.25rem, 6vw, 5.5rem);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      padding: 1.25rem;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,253,248,.66), rgba(255,253,248,0));
+    }
+
+    .card h3 {
+      margin: 0 0 .65rem;
+      font-size: 1.6rem;
+      letter-spacing: -.04em;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+
+    .modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .mode {
+      min-height: 280px;
+      padding: clamp(1.2rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+    }
+
+    .mode .label {
+      color: var(--gold);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: .8rem;
+      letter-spacing: .08em;
+    }
+
+    .rule {
+      padding: clamp(1.3rem, 3vw, 2.2rem);
+      border-left: 6px solid var(--gold);
+      background: rgba(255,253,248,.72);
+      color: var(--green-2);
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .final {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: clamp(1.4rem, 4vw, 2.8rem);
+      border-radius: 30px;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .final h2 { font-size: clamp(2rem, 5vw, 4.6rem); }
+    .final p { color: rgba(255,253,248,.78); max-width: 620px; }
+    .final .btn { background: var(--white); color: var(--green); border-color: var(--white); }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .modes, .final { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      h1 { max-width: 10ch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="/" data-ph-event="itbutler_nav_home_click"><span class="mark">IB</span><span>IT Butler</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#offer">Offer</a>
+      <a href="#modes">How it works</a>
+      <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="nav">Book fit call</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">AI operations partner for independent founders</p>
+        <h1>Stop doing everything manually.</h1>
+        <p class="lead">IT Butler builds practical AI workflows, lightweight tools, and founder-friendly systems for solo business owners who want leverage without losing control.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="hero_primary">Book a 15-minute fit call</a>
+          <a class="btn secondary" href="#offer" data-ph-event="itbutler_offer_click" data-ph-location="hero_secondary">See the founding offer</a>
+        </div>
+        <p class="note">Built for capable founders already using AI who want better systems, not another course they never finish.</p>
+      </div>
+
+      <aside class="panel" id="offer" aria-labelledby="offer-title">
+        <p class="eyebrow">Founding client plan</p>
+        <h2 id="offer-title">AI Operator Partner</h2>
+        <p class="price">$500 <small>CAD / month</small></p>
+        <p>Each month we pick one high-leverage workflow and turn it into something usable: a repeatable process, prompt system, automation, small tool, or founder dashboard.</p>
+        <ul>
+          <li>Weekly strategy/build session or async demo</li>
+          <li>One practical workflow shipped per month</li>
+          <li>Docs, prompts, and handoff notes included</li>
+          <li>Designed so you understand what exists</li>
+        </ul>
+        <p class="note">Limited founding slots while the template library is built.</p>
+      </aside>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head">
+        <h2>What we can build first</h2>
+        <p>Start with the annoying repeatable work. The goal is not to automate your whole company. The goal is to remove one drag point every month.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Content systems</h3>
+          <p>Turn rough ideas into publishable posts, newsletters, ad angles, and reusable voice-aware workflows.</p>
+        </article>
+        <article class="card">
+          <h3>Client operations</h3>
+          <p>Intake forms, follow-up drafts, onboarding checklists, research briefs, and lightweight CRM workflows.</p>
+        </article>
+        <article class="card">
+          <h3>Decision support</h3>
+          <p>Dashboards, scorecards, research agents, and weekly reports that help you choose what to do next.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="modes">
+      <div class="section-head">
+        <h2>Two ways to work</h2>
+        <p>Some founders want full control. Some want the work done. The offer supports both without pretending they are the same need.</p>
+      </div>
+      <div class="modes">
+        <article class="mode">
+          <p class="label">Build with me</p>
+          <h3>For founders who want control.</h3>
+          <p>You bring the workflow. We build it together live, and I explain the decisions so you can keep improving it after the session.</p>
+          <ul class="plain-list">
+            <li>Best for learning</li>
+            <li>Best when your process is still changing</li>
+            <li>Best if you want to become an AI power user</li>
+          </ul>
+        </article>
+        <article class="mode">
+          <p class="label">Build for me</p>
+          <h3>For founders who want relief.</h3>
+          <p>You brief me on the painful workflow. I build the smallest useful version, then walk you through what changed and how to use it.</p>
+          <ul class="plain-list">
+            <li>Best for urgent bottlenecks</li>
+            <li>Best when you know the outcome but not the tool</li>
+            <li>Best when your time is the constraint</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="rule">
+        Your business context stays private. Reusable frameworks, prompts, templates, and general tooling may become part of the IT Butler library so future clients benefit too.
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="final">
+        <div>
+          <h2>Bring one workflow you wish you had a second brain for.</h2>
+          <p>We’ll use the fit call to decide whether it should be taught, built, automated, or ignored.</p>
+        </div>
+        <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="bottom">Book fit call</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    © 2026 IT Butler. Practical AI systems by Kris Constable.
+  </footer>
+
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]);t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people"},o="init capture register unregister identify alias people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reloadFeatureFlags onFeatureFlags getFeatureFlag getFeatureFlagPayload isFeatureEnabled".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_hu8ju31msg3MkG3D8PS0pWPuDQ7r3ch1q9ordFuI5nK', {
+      api_host: 'https://logs.petrichorlabs.ca',
+      ui_host: 'https://logs.petrichorlabs.ca',
+      capture_pageview: true,
+      capture_pageleave: true
+    });
+
+    (function () {
+      var started = Date.now();
+      var baseProps = {
+        app: 'itbutler.ca',
+        offer: 'ai_operator_partner',
+        price_point: '500_cad_month',
+        page_path: window.location.pathname,
+        referrer: document.referrer || undefined,
+        utm_source: new URLSearchParams(window.location.search).get('utm_source') || undefined,
+        utm_medium: new URLSearchParams(window.location.search).get('utm_medium') || undefined,
+        utm_campaign: new URLSearchParams(window.location.search).get('utm_campaign') || undefined
+      };
+
+      function capture(name, props) {
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture(name, Object.assign({}, baseProps, props || {}));
+        }
+      }
+
+      capture('itbutler_landing_viewed');
+
+      document.addEventListener('click', function (event) {
+        var el = event.target.closest('a,button,input[type="submit"]');
+        if (!el) return;
+        var eventName = el.getAttribute('data-ph-event');
+        if (!eventName) return;
+        capture(eventName, {
+          cta_location: el.getAttribute('data-ph-location') || undefined,
+          text: (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 120),
+          href: el.getAttribute('href') || undefined,
+          seconds_on_page: Math.round((Date.now() - started) / 1000)
+        });
+      });
+
+      var offer = document.getElementById('offer');
+      if (offer && 'IntersectionObserver' in window) {
+        var seen = false;
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!seen && entry.isIntersecting) {
+              seen = true;
+              capture('itbutler_offer_viewed');
+            }
+          });
+        }, { threshold: 0.45 }).observe(offer);
+      }
+    })();
+  </script>
+</body>
+</html>

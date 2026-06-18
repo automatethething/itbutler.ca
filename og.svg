@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="15%" cy="10%" r="70%">
+      <stop offset="0" stop-color="#d5a44f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f7f3ea"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="104" cy="104" r="42" fill="#234f3d"/>
+  <text x="104" y="119" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#f7f3ea">IB</text>
+  <text x="88" y="286" font-family="Georgia,serif" font-size="92" font-weight="700" letter-spacing="-4" fill="#17201b">Stop doing everything manually.</text>
+  <text x="94" y="374" font-family="Arial,sans-serif" font-size="34" fill="#526056">AI systems for independent founders who want leverage without losing control.</text>
+  <text x="94" y="510" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#234f3d">IT Butler · AI Operator Partner</text>
+</svg>
