@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://itbutler.ca/">
   <meta property="og:image" content="https://itbutler.ca/og.svg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://itbutler.ca/og.svg">
   <link rel="canonical" href="https://itbutler.ca/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
@@ -23,7 +24,7 @@
       --line: #d5c9b4;
       --green: #234f3d;
       --green-2: #163629;
-      --gold: #b67a24;
+      --gold: #8f5f19;
       --white: #fffdf8;
       --shadow: 0 24px 70px rgba(35, 79, 61, .14);
     }
@@ -75,8 +76,12 @@
       border-radius: 50%;
       background: var(--green);
       color: var(--paper);
-      font-family: ui-serif, Georgia, serif;
-      font-weight: 800;
+    }
+
+    .mark svg {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     .nav-links {
@@ -299,11 +304,11 @@
 </head>
 <body>
   <header class="wrap nav">
-    <a class="brand" href="/" data-ph-event="itbutler_nav_home_click"><span class="mark">IB</span><span>IT Butler</span></a>
+    <a class="brand" href="/" data-ph-event="itbutler_nav_home_click"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><path d="M32 10v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M18 24h28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M14 47c2-13 10-20 18-20s16 7 18 20H14Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M10 51h44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span><span>IT Butler</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#offer">Offer</a>
       <a href="#modes">How it works</a>
-      <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="nav">Book fit call</a>
+      <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_workflow_triage_click" data-ph-location="nav">Book workflow triage</a>
     </nav>
   </header>
 
@@ -311,10 +316,10 @@
     <section class="wrap hero">
       <div>
         <p class="eyebrow">AI operations partner for independent founders</p>
-        <h1>Stop doing everything manually.</h1>
+        <h1>Get one founder workflow working every month.</h1>
         <p class="lead">IT Butler builds practical AI workflows, lightweight tools, and founder-friendly systems for solo business owners who want leverage without losing control.</p>
         <div class="hero-actions">
-          <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="hero_primary">Book a 15-minute fit call</a>
+          <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_workflow_triage_click" data-ph-location="hero_primary">Book a 15-minute workflow triage</a>
           <a class="btn secondary" href="#offer" data-ph-event="itbutler_offer_click" data-ph-location="hero_secondary">See the founding offer</a>
         </div>
         <p class="note">Built for capable founders already using AI who want better systems, not another course they never finish.</p>
@@ -324,11 +329,13 @@
         <p class="eyebrow">Founding client plan</p>
         <h2 id="offer-title">AI Operator Partner</h2>
         <p class="price">$500 <small>CAD / month</small></p>
+        <p>Built by Kris Constable, founder/operator behind ConsentKeys and Flowstate AI workflows.</p>
         <p>Each month we pick one high-leverage workflow and turn it into something usable: a repeatable process, prompt system, automation, small tool, or founder dashboard.</p>
         <ul>
           <li>Weekly strategy/build session or async demo</li>
           <li>One practical workflow shipped per month</li>
           <li>Docs, prompts, and handoff notes included</li>
+          <li>Example: turn client intake into a follow-up draft, research brief, or weekly action list</li>
           <li>Designed so you understand what exists</li>
         </ul>
         <p class="note">Limited founding slots while the template library is built.</p>
@@ -360,6 +367,7 @@
       <div class="section-head">
         <h2>Two ways to work</h2>
         <p>Some founders want full control. Some want the work done. The offer supports both without pretending they are the same need.</p>
+        <p><strong>Good fit:</strong> you already use AI, have a real business workflow, and want practical leverage. <strong>Not a fit:</strong> you want generic AI lessons, full agency output, or speculative automation with no clear owner.</p>
       </div>
       <div class="modes">
         <article class="mode">
@@ -395,9 +403,9 @@
       <div class="final">
         <div>
           <h2>Bring one workflow you wish you had a second brain for.</h2>
-          <p>We’ll use the fit call to decide whether it should be taught, built, automated, or ignored.</p>
+          <p>We’ll use the workflow triage to decide whether it should be taught, built, automated, or ignored.</p>
         </div>
-        <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_fit_call_click" data-ph-location="bottom">Book fit call</a>
+        <a class="btn" href="https://cal.com/consentkeys/15min" data-ph-event="itbutler_workflow_triage_click" data-ph-location="bottom">Book workflow triage</a>
       </div>
     </section>
   </main>

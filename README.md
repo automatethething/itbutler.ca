@@ -16,7 +16,7 @@ PostHog events use `https://logs.petrichorlabs.ca`:
 
 - `itbutler_landing_viewed`
 - `itbutler_offer_viewed`
-- `itbutler_fit_call_click`
+- `itbutler_workflow_triage_click`
 - `itbutler_offer_click`
 
 ## Deploy
