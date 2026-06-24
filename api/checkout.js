@@ -33,6 +33,8 @@ module.exports = async function checkout(req, res) {
     res.end();
   } catch (error) {
     console.error('[itbutler-checkout]', error);
-    return json(res, 500, { error: 'checkout_unavailable' });
+    res.statusCode = 303;
+    res.setHeader('location', '/payment-unavailable.html');
+    res.end();
   }
 };
