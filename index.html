@@ -118,9 +118,9 @@
     .hero {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(320px, .78fr);
-      gap: clamp(2rem, 6vw, 5rem);
-      align-items: center;
-      padding: clamp(44px, 8vw, 100px) 0 clamp(42px, 7vw, 88px);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: start;
+      padding: clamp(24px, 5vw, 58px) 0 clamp(36px, 6vw, 72px);
     }
 
     .eyebrow {
@@ -143,26 +143,26 @@
     h1 {
       max-width: 13ch;
       margin: 0;
-      font-size: clamp(3.7rem, 11vw, 8.7rem);
+      font-size: clamp(2.9rem, 7vw, 5.9rem);
       font-weight: 780;
     }
 
     .lead {
       max-width: 650px;
-      margin: 1.35rem 0 0;
+      margin: 1rem 0 0;
       color: var(--muted);
-      font-size: clamp(1.16rem, 2vw, 1.48rem);
+      font-size: clamp(1.08rem, 1.7vw, 1.3rem);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: .8rem;
-      margin-top: 2rem;
+      margin-top: 1.35rem;
     }
 
     .note {
-      margin-top: 1rem;
+      margin-top: .75rem;
       color: var(--muted);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: .93rem;
@@ -170,7 +170,7 @@
 
     .panel {
       position: relative;
-      padding: clamp(1.2rem, 3vw, 2rem);
+      padding: clamp(1rem, 2.4vw, 1.55rem);
       border: 1px solid var(--line);
       border-radius: 30px;
       background: rgba(255, 253, 248, .82);
@@ -186,9 +186,13 @@
       border-radius: 30px;
     }
 
+    .panel h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+    }
+
     .price {
-      margin: .3rem 0 1rem;
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin: .25rem 0 .75rem;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
       line-height: 1;
       letter-spacing: -.06em;
       font-weight: 780;
@@ -196,12 +200,14 @@
 
     .price small { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
 
+    .panel p { margin: .65rem 0; }
+
     .panel ul, .plain-list {
       padding-left: 1.1rem;
-      margin: 1rem 0 0;
+      margin: .75rem 0 0;
     }
 
-    .panel li, .plain-list li { margin: .55rem 0; }
+    .panel li, .plain-list li { margin: .42rem 0; }
 
     section { padding: clamp(44px, 7vw, 86px) 0; }
 
