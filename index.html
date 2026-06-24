@@ -202,6 +202,9 @@
 
     .panel p { margin: .65rem 0; }
 
+    .pay-form { margin-top: .9rem; }
+    .pay-form .btn { width: 100%; border: 0; cursor: pointer; font-size: 1rem; }
+
     .panel ul, .plain-list {
       padding-left: 1.1rem;
       margin: .75rem 0 0;
@@ -344,7 +347,10 @@
           <li>Example: turn client intake into a follow-up draft, research brief, or weekly action list</li>
           <li>Designed so you understand what exists</li>
         </ul>
-        <p class="note">Limited founding slots while the template library is built.</p>
+        <form action="/api/checkout" method="post" class="pay-form">
+          <button class="btn" type="submit" data-ph-event="itbutler_subscription_checkout_click" data-ph-location="offer_card">Start $500/month</button>
+        </form>
+        <p class="note">Limited founding slots while the template library is built. Monthly subscription handled by PayRails.</p>
       </aside>
     </section>
 

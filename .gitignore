@@ -1,1 +1,4 @@
 .vercel
+
+# Supabase local/link metadata
+supabase/.temp/
