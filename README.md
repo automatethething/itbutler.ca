@@ -22,13 +22,19 @@ PostHog events use `https://logs.petrichorlabs.ca`:
 
 ## Payments
 
-PayRails checkout is server-side only:
+Live checkout currently uses the PayPal hosted subscription button in `index.html`:
+
+- Plan: `P-3JV54620MB982790FNJF6YDY`
+- Price: `$500 CAD/month`
+- Approval redirects to `/paid.html?subscription=...`
+
+PayRails checkout remains available as the server-side fallback:
 
 - `POST /api/checkout` creates a $500 CAD/month checkout.
 - `POST /api/webhooks/payrails` verifies PayRails signatures and updates orders.
 - Orders persist in Supabase table `itbutler_payrails_orders`.
 
-Required Vercel env vars:
+Required Vercel env vars for PayRails fallback:
 
 - `APP_URL` — production URL
 - `PAYRAILS_API_KEY` — server-side PayRails key

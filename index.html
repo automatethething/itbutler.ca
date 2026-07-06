@@ -204,6 +204,7 @@
 
     .pay-form { margin-top: .9rem; }
     .pay-form .btn { width: 100%; border: 0; cursor: pointer; font-size: 1rem; }
+    .paypal-fallback { margin-top: .7rem; text-align: center; }
 
     .panel ul, .plain-list {
       padding-left: 1.1rem;
@@ -348,9 +349,12 @@
           <li>Designed so you understand what exists</li>
         </ul>
         <div class="pay-form">
-          <a class="btn" href="https://cal.com/consentkeys/15min?utm_source=itbutler&utm_medium=site&utm_campaign=itbutler_buildinpublic&utm_content=offer_card" data-ph-event="itbutler_manual_payment_handoff_click" data-ph-location="offer_card">Start with a manual payment handoff</a>
+          <div id="paypal-button-container-P-3JV54620MB982790FNJF6YDY"></div>
+          <div class="paypal-fallback">
+            <a href="https://cal.com/consentkeys/15min?utm_source=itbutler&utm_medium=site&utm_campaign=itbutler_buildinpublic&utm_content=offer_card" data-ph-event="itbutler_manual_payment_handoff_click" data-ph-location="offer_card">Prefer a quick triage first?</a>
+          </div>
         </div>
-        <p class="note">Limited founding slots while the template library is built. Checkout is temporarily manual while payment rails finish their bank-account review.</p>
+        <p class="note">Limited founding slots while the template library is built. PayPal checkout is live while PayRails finishes its upstream bank-account review.</p>
       </aside>
     </section>
 
@@ -426,6 +430,7 @@
     © 2026 IT Butler. Practical AI systems by Kris Constable.
   </footer>
 
+  <script src="https://www.paypal.com/sdk/js?client-id=ATEH-Lyl3UPSlaq7uktB0tvzqDo9LYrblX1gh9IkWTRt8E322LmhwdLC0-o__Z_B_tZeUM0hNodjdTUM&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
   <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]);t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people"},o="init capture register unregister identify alias people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reloadFeatureFlags onFeatureFlags getFeatureFlag getFeatureFlagPayload isFeatureEnabled".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_hu8ju31msg3MkG3D8PS0pWPuDQ7r3ch1q9ordFuI5nK', {
@@ -468,6 +473,23 @@
           seconds_on_page: Math.round((Date.now() - started) / 1000)
         });
       });
+
+      if (window.paypal && document.getElementById('paypal-button-container-P-3JV54620MB982790FNJF6YDY')) {
+        window.paypal.Buttons({
+          style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+          createSubscription: function (data, actions) {
+            capture('itbutler_paypal_subscription_started');
+            return actions.subscription.create({ plan_id: 'P-3JV54620MB982790FNJF6YDY' });
+          },
+          onApprove: function (data) {
+            capture('itbutler_paypal_subscription_approved', { subscription_id: data.subscriptionID });
+            window.location.href = '/paid.html?subscription=' + encodeURIComponent(data.subscriptionID || 'paypal');
+          },
+          onError: function () {
+            capture('itbutler_paypal_subscription_error');
+          }
+        }).render('#paypal-button-container-P-3JV54620MB982790FNJF6YDY');
+      }
 
       var offer = document.getElementById('offer');
       if (offer && 'IntersectionObserver' in window) {
