@@ -26,10 +26,10 @@ https://corepersona.io?utm_source=x&utm_medium=thread&utm_campaign=itbutler_buil
 https://www.reddit.com/r/cofounderhunt/?utm_source=x&utm_medium=thread&utm_campaign=itbutler_buildinpublic&utm_content=cofounderhunt
 ```
 
-## Manual payment handoff
+## Payment / triage fallback
 
-Use this if someone asks how to start while checkout is blocked:
+PayPal checkout is live on the main landing page. Use this if someone wants to talk before subscribing:
 
 ```text
-https://cal.com/consentkeys/15min?utm_source=x&utm_medium=thread&utm_campaign=itbutler_buildinpublic&utm_content=manual_payment_handoff
+https://cal.com/consentkeys/15min?utm_source=x&utm_medium=thread&utm_campaign=itbutler_buildinpublic&utm_content=triage_before_subscribe
 ```
