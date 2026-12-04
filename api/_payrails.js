@@ -5,6 +5,22 @@ const CURRENCY = process.env.PAYRAILS_CURRENCY || 'cad';
 const PAYRAILS_BASE_URL = process.env.PAYRAILS_BASE_URL || 'https://payments.petrichorlabs.ca';
 const APP_URL = process.env.APP_URL || 'https://itbutler.ca';
 const TABLE = 'itbutler_payrails_orders';
+let pgPool = null;
+
+function getPgPool() {
+  if (!pgPool) {
+    const { Pool } = require('pg');
+    const connectionString = process.env.DATABASE_URL;
+    const isLocal = /@(127\.0\.0\.1|localhost)(:|\/)/.test(connectionString);
+    pgPool = new Pool({
+      connectionString,
+      max: 3,
+      idleTimeoutMillis: 30000,
+      ssl: isLocal || connectionString.includes('sslmode=disable') ? undefined : { rejectUnauthorized: true },
+    });
+  }
+  return pgPool;
+}
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -57,6 +73,14 @@ async function createPendingOrder({ vendorTxId, source }) {
     billing_interval: 'month',
     source: source || 'landing',
   };
+  if (process.env.DATABASE_URL) {
+    const res = await getPgPool().query(
+      `INSERT INTO public.${TABLE} (vendor_tx_id, amount_cents, currency, status, billing_interval, source)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
+      [row.vendor_tx_id, row.amount_cents, row.currency, row.status, row.billing_interval, row.source],
+    );
+    return res.rows[0] || row;
+  }
   const data = await supabase(TABLE, {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
@@ -66,6 +90,18 @@ async function createPendingOrder({ vendorTxId, source }) {
 }
 
 async function updateOrder(vendorTxId, patch) {
+  if (process.env.DATABASE_URL) {
+    const keys = Object.keys(patch).filter((k) => /^[a-z_][a-z0-9_]*$/i.test(k));
+    if (keys.length === 0) return [];
+    const sets = keys.map((k, idx) => `"${k}" = $${idx + 1}`).join(', ');
+    const vals = keys.map((k) => patch[k]);
+    vals.push(vendorTxId);
+    const res = await getPgPool().query(
+      `UPDATE public.${TABLE} SET ${sets} WHERE vendor_tx_id = $${vals.length} RETURNING *`,
+      vals,
+    );
+    return res.rows;
+  }
   return supabase(`${TABLE}?vendor_tx_id=eq.${encodeURIComponent(vendorTxId)}`, {
     method: 'PATCH',
     headers: { Prefer: 'return=representation' },
